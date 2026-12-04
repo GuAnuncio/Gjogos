@@ -175,8 +175,12 @@
                     "https://cdn.emulatorjs.org/stable/data/";
 
                 window.EJS_startOnLoaded = true;
-                window.EJS_color = "#2563eb";
 
+                window.EJS_saveState = true;
+                window.EJS_autoSave = true;
+                window.EJS_autoSaveInterval = 60;
+
+                window.EJS_color = "#2563eb";
                 window.EJS_onGameStart = function () {
                     mensagem.style.display = "none";
                 };
