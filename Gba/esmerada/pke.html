@@ -163,10 +163,15 @@ footer {
 
 <section class="controles">
     <h2>🎮 Controles do GBA</h2>
+
     <table>
         <thead>
-            <tr><th>Botão</th><th>Tecla</th></tr>
+            <tr>
+                <th>Botão</th>
+                <th>Tecla</th>
+            </tr>
         </thead>
+
         <tbody>
             <tr><td>B</td><td>Z</td></tr>
             <tr><td>Y</td><td>A</td></tr>
@@ -195,8 +200,9 @@ function mostrarErro(texto) {
     mensagem.textContent = texto;
 }
 
-async function carregarJogo() {
+function carregarJogo() {
     try {
+        // EMULADOR
         window.EJS_player = "#jogo";
         window.EJS_core = "gba";
         window.EJS_gameName = "Pke";
@@ -204,6 +210,7 @@ async function carregarJogo() {
 
         // NETPLAY
         window.EJS_gameID = 1;
+
         window.EJS_netplayServer =
             "https://emulatorjs-netplay-7wn9.onrender.com";
 
@@ -212,13 +219,13 @@ async function carregarJogo() {
             { urls: "stun:stun1.l.google.com:19302" }
         ];
 
-        // EMULADOR
+        // NIGHTLY
         window.EJS_pathtodata =
             "https://cdn.emulatorjs.org/nightly/data/";
 
         window.EJS_startOnLoaded = true;
 
-        // SAVES
+        // SISTEMA DE SAVES
         window.EJS_saveState = true;
         window.EJS_autoSave = true;
         window.EJS_autoSaveInterval = 60;
@@ -230,24 +237,28 @@ async function carregarJogo() {
             mensagem.style.display = "none";
         };
 
+        // CARREGAR NIGHTLY
         const script = document.createElement("script");
+
         script.src =
-            "https://cdn.emulatorjs.org/stable/data/loader.js";
+            "https://cdn.emulatorjs.org/nightly/data/loader.js";
 
         script.onerror = function() {
             mostrarErro(
-                "Não foi possível carregar o EmulatorJS. Verifique sua conexão."
+                "Não foi possível carregar o EmulatorJS Nightly. Verifique sua conexão."
             );
         };
 
         document.body.appendChild(script);
 
     } catch (erro) {
-        console.error("Erro:", erro);
+        console.error("Erro ao carregar:", erro);
+
         mostrarErro("Não foi possível carregar o jogo.");
     }
 }
 
+// BOTÃO DE TELA CHEIA
 document.getElementById("botaoTelaCheia")
 .addEventListener("click", async function() {
     try {
@@ -266,4 +277,3 @@ carregarJogo();
 
 </body>
 </html>
-
