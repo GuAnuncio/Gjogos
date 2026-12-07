@@ -1,0 +1,260 @@
+
+
+
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Game Boy - GJogos</title>
+    <link rel="icon" href="../../59084.ico">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: linear-gradient(135deg, #101020, #252550);
+            color: white;
+            font-family: Arial, sans-serif;
+            text-align: center;
+        }
+
+        header {
+            padding: 20px;
+            background: #151525;
+            border-bottom: 2px solid #70aaff;
+        }
+
+        header h1 {
+            margin: 0;
+            color: #70aaff;
+        }
+
+        main {
+            padding: 20px;
+        }
+
+        .descricao {
+            color: #ccc;
+            margin-bottom: 20px;
+        }
+
+        #game {
+            width: 100%;
+            max-width: 900px;
+            height: 600px;
+            margin: auto;
+            background: black;
+            border: 3px solid #70aaff;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        #game iframe,
+        #game canvas {
+            max-width: 100%;
+        }
+
+        .botoes {
+            margin: 20px;
+        }
+
+        button {
+            padding: 12px 25px;
+            background: #70aaff;
+            color: #101020;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        button:hover {
+            background: #a0caff;
+            transform: scale(1.04);
+        }
+
+        .controles {
+            max-width: 500px;
+            margin: 30px auto;
+            padding: 20px;
+            background: #151525;
+            border: 2px solid #70aaff;
+            border-radius: 12px;
+        }
+
+        .controles h2 {
+            color: #70aaff;
+            margin-top: 0;
+        }
+
+        .controles p {
+            color: #aaa;
+            font-size: 14px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        th, td {
+            padding: 12px;
+            border: 1px solid #444;
+        }
+
+        th {
+            background: #252550;
+            color: #70aaff;
+        }
+
+        td {
+            color: white;
+        }
+
+        footer {
+            padding: 20px;
+            margin-top: 30px;
+            background: #151525;
+            color: #aaa;
+        }
+
+        @media (max-width: 600px) {
+            main {
+                padding: 10px;
+            }
+
+            #game {
+                height: 450px;
+            }
+
+            .controles {
+                padding: 12px;
+            }
+
+            th, td {
+                padding: 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>GJogos - Pokemon red</h1>
+    </header>
+
+    <main>
+
+        <p class="descricao">
+            Jogue Pokemon red diretamente no navegador!
+        </p>
+
+        <!-- TELA DO EMULADOR -->
+        <div id="game"></div>
+
+        <!-- BOTÃO DE TELA CHEIA -->
+        <div class="botoes">
+            <button onclick="telaCheia()">
+                ⛶ Preencher a tela
+            </button>
+        </div>
+
+        <!-- TABELA DE CONTROLES -->
+        <section class="controles">
+
+            <h2>🎮 Controles do Game Boy</h2>
+
+            <p>Use o teclado para jogar.</p>
+
+            <table>
+                <tr>
+                    <th>Botão</th>
+                    <th>Tecla</th>
+                </tr>
+
+                <tr>
+                    <td>Direcional ↑</td>
+                    <td>Seta para cima</td>
+                </tr>
+
+                <tr>
+                    <td>Direcional ↓</td>
+                    <td>Seta para baixo</td>
+                </tr>
+
+                <tr>
+                    <td>Direcional ←</td>
+                    <td>Seta para esquerda</td>
+                </tr>
+
+                <tr>
+                    <td>Direcional →</td>
+                    <td>Seta para direita</td>
+                </tr>
+
+                <tr>
+                    <td>A</td>
+                    <td>Z</td>
+                </tr>
+
+                <tr>
+                    <td>B</td>
+                    <td>X</td>
+                </tr>
+
+                <tr>
+                    <td>Start</td>
+                    <td>Enter</td>
+                </tr>
+
+                <tr>
+                    <td>Select</td>
+                    <td>Shift</td>
+                </tr>
+            </table>
+
+        </section>
+
+    </main>
+
+    <footer>
+        GJogos © 2026 - Jogos Online
+    </footer>
+
+    <!-- CONFIGURAÇÃO DO EMULADOR -->
+    <script>
+        EJS_player = "#game";
+        EJS_core = "gb";
+        EJS_gameUrl = "red.gb";
+        EJS_pathtodata = "https://cdn.emulatorjs.org/stable/data/";
+        EJS_gameName = "Game Boy - GJogos";
+    </script>
+
+    <!-- EMULATORJS -->
+    <script src="https://cdn.emulatorjs.org/stable/data/loader.js"></script>
+
+    <!-- TELA CHEIA -->
+    <script>
+        function telaCheia() {
+            const game = document.getElementById("game");
+
+            if (game.requestFullscreen) {
+                game.requestFullscreen();
+            } else if (game.webkitRequestFullscreen) {
+                game.webkitRequestFullscreen();
+            }
+        }
+    </script>
+
+</body>
+</html>
