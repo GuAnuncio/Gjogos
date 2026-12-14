@@ -1,0 +1,91 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nintendo 64 - GJogos</title>
+    <link rel="icon" href="../../59084.ico">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #111;
+            color: white;
+            font-family: Arial, sans-serif;
+        }
+
+        header {
+            padding: 15px;
+            background: #222;
+        }
+
+        header a {
+            color: white;
+            text-decoration: none;
+            font-size: 18px;
+        }
+
+        #game-container {
+            width: 100%;
+            height: calc(100vh - 55px);
+            background: black;
+            position: relative;
+        }
+
+        #game {
+            width: 100%;
+            height: 100%;
+        }
+
+        .fullscreen {
+            position: absolute;
+            bottom: 15px;
+            right: 15px;
+            z-index: 10;
+            padding: 10px 15px;
+            background: #2585e8;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <a href="../../index.html">← Voltar ao GJogos</a>
+</header>
+
+<div id="game-container">
+    <div id="game"></div>
+
+    <button class="fullscreen" onclick="fullscreen()">
+        Tela cheia
+    </button>
+</div>
+
+<script>
+    window.EJS_player = "#game";
+    window.EJS_core = "n64";
+    window.EJS_gameName = "zelda 64";
+    window.EJS_gameUrl = "zfo.z64";
+    window.EJS_pathtodata = "https://cdn.emulatorjs.org/stable/data/";
+    window.EJS_startOnLoaded = true;
+
+    function fullscreen() {
+        document.getElementById("game-container").requestFullscreen();
+    }
+</script>
+
+<script src="https://cdn.emulatorjs.org/stable/data/loader.js"></script>
+
+</body>
+</html>
